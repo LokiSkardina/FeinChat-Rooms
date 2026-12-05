@@ -1,0 +1,50 @@
+{
+  "name": "feinchat-rooms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable group conversations with two AI participants for Windows",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "setup": "node scripts/run.cjs setup",
+    "dev": "node scripts/run.cjs dev",
+    "build": "node scripts/run.cjs build",
+    "check": "node scripts/run.cjs check",
+    "portable": "node scripts/run.cjs portable"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.12.1",
+    "lucide-react": "1.74.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "vite": "^8.0.0"
+  },
+  "build": {
+    "appId": "personal.feinchat.rooms",
+    "productName": "FeinChat Rooms",
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "!renderer/THIRD-PARTY-NOTICES.md",
+      "assets/icon.ico",
+      "!**/node_modules{,/**}"
+    ],
+    "extraFiles": [
+      { "from": "assets/README.txt", "to": "README.txt" },
+      { "from": "LICENSE", "to": "LICENSE" },
+      { "from": "renderer/THIRD-PARTY-NOTICES.md", "to": "THIRD-PARTY-NOTICES.md" }
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "dir",
+      "executableName": "FeinChat Rooms",
+      "icon": "assets/icon.ico",
+      "signExecutable": false
+    }
+  }
+}
